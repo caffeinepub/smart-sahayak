@@ -1,0 +1,153 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans[wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm teal healthcare palette */
+    --background: 0.978 0.006 210;
+    --foreground: 0.22 0.025 240;
+    --card: 1 0 0;
+    --card-foreground: 0.22 0.025 240;
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0.025 240;
+    --primary: 0.54 0.13 196;
+    --primary-foreground: 0.98 0.005 200;
+    --secondary: 0.92 0.025 210;
+    --secondary-foreground: 0.3 0.05 220;
+    --muted: 0.94 0.012 215;
+    --muted-foreground: 0.52 0.03 220;
+    --accent: 0.88 0.06 160;
+    --accent-foreground: 0.25 0.08 170;
+    --destructive: 0.58 0.2 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.88 0.018 215;
+    --input: 0.88 0.018 215;
+    --ring: 0.54 0.13 196;
+    --radius: 0.75rem;
+    --chart-1: 0.54 0.13 196;
+    --chart-2: 0.62 0.16 160;
+    --chart-3: 0.7 0.12 230;
+    --chart-4: 0.65 0.18 45;
+    --chart-5: 0.6 0.2 25;
+    --sidebar: 0.97 0.008 210;
+    --sidebar-foreground: 0.22 0.025 240;
+    --sidebar-primary: 0.54 0.13 196;
+    --sidebar-primary-foreground: 0.98 0.005 200;
+    --sidebar-accent: 0.92 0.025 210;
+    --sidebar-accent-foreground: 0.3 0.05 220;
+    --sidebar-border: 0.88 0.018 215;
+    --sidebar-ring: 0.54 0.13 196;
+  }
+
+  .dark {
+    --background: 0.14 0.025 240;
+    --foreground: 0.94 0.01 210;
+    --card: 0.18 0.028 238;
+    --card-foreground: 0.94 0.01 210;
+    --popover: 0.18 0.028 238;
+    --popover-foreground: 0.94 0.01 210;
+    --primary: 0.62 0.15 196;
+    --primary-foreground: 0.14 0.025 240;
+    --secondary: 0.24 0.035 235;
+    --secondary-foreground: 0.88 0.02 215;
+    --muted: 0.22 0.03 238;
+    --muted-foreground: 0.62 0.03 220;
+    --accent: 0.28 0.05 165;
+    --accent-foreground: 0.88 0.06 160;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.28 0.03 238;
+    --input: 0.28 0.03 238;
+    --ring: 0.62 0.15 196;
+    --sidebar: 0.16 0.026 240;
+    --sidebar-foreground: 0.94 0.01 210;
+    --sidebar-primary: 0.62 0.15 196;
+    --sidebar-primary-foreground: 0.14 0.025 240;
+    --sidebar-accent: 0.24 0.035 235;
+    --sidebar-accent-foreground: 0.88 0.02 215;
+    --sidebar-border: 0.28 0.03 238;
+    --sidebar-ring: 0.62 0.15 196;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: oklch(0.62 0.22 140);
+    box-shadow: 0 0 0 0 oklch(0.62 0.22 140 / 0.5);
+    animation: live-pulse 2s infinite;
+  }
+
+  @keyframes live-pulse {
+    0% { box-shadow: 0 0 0 0 oklch(0.62 0.22 140 / 0.5); }
+    70% { box-shadow: 0 0 0 10px oklch(0.62 0.22 140 / 0); }
+    100% { box-shadow: 0 0 0 0 oklch(0.62 0.22 140 / 0); }
+  }
+
+  .waveform-bar {
+    border-radius: 4px;
+    background-color: oklch(var(--primary));
+    animation: waveform 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes waveform {
+    from { transform: scaleY(0.15); }
+    to { transform: scaleY(1); }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.94 0.012 215) 0%,
+      oklch(0.98 0.005 210) 50%,
+      oklch(0.94 0.012 215) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .card-shadow {
+    box-shadow: 0 2px 8px oklch(0.54 0.13 196 / 0.08), 0 1px 2px oklch(0.22 0.025 240 / 0.06);
+  }
+
+  .card-shadow-lg {
+    box-shadow: 0 8px 24px oklch(0.54 0.13 196 / 0.12), 0 2px 6px oklch(0.22 0.025 240 / 0.08);
+  }
+}
